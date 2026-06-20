@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutri-Motivación Diaria</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        :root {
+            --color-primario: #4CAF50;
+            --color-secundario: #45a049;
+            --color-fondo: #f4f7f6;
+            --color-texto: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .contenedor {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .contenedor:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .cuadro-frase {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .frase {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.6;
+            color: var(--color-texto);
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Clase para el efecto de desvanecimiento con JavaScript */
+        .oculto {
+            opacity: 0;
+        }
+
+        .btn-generar {
+            background-color: var(--color-primario);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .btn-generar:hover {
+            background-color: var(--color-secundario);
+            box-shadow: 0 7px 20px rgba(76, 175, 80, 0.4);
+            transform: scale(1.03);
+        }
+
+        .btn-generar:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Tu Recordatorio Saludable</h1>
+        <p class="subtitulo">Pequeñas elecciones, grandes resultados</p>
+        
+        <div class="cuadro-frase">
+            <p id="texto-frase" class="frase">¡Presiona el botón para recibir tu primer consejo de bienestar del día!</p>
+        </div>
+
+        <button id="btn-cambiar" class="btn-generar">Obtener Consejo</button>
+    </div>
+
+    <script>
+        // Banco de frases motivacionales de nutrición y bienestar
+        const frasesNutritivas = [
+            "Alimentar tu cuerpo inteligentemente es una forma de respeto propio.",
+            "Cada alimento que eliges es una oportunidad para nutrir tus células.",
+            "El agua es el motor de tu metabolismo. ¡Asegúrate de tomar un vaso ahora!",
+            "Come comida real: menos etiquetas, más colores naturales en tu plato.",
+            "La moderación y el balance construyen hábitos que duran toda la vida.",
+            "No cuentes calorías de forma obsesiva, cuenta los nutrientes que te dan energía.",
+            "Tu cuerpo es tu hogar más importante. Cuídalo con alimentos vivos.",
+            "Las frutas y verduras no son un castigo, son el combustible premium de tu día.",
+            "Un día saludable no se arruina por una comida, ni se construye en un solo intento. Constancia.",
+            "Escucha a tu cuerpo: come cuando sientas hambre real, detente cuando estés satisfecho."
+        ];
+
+        // Guardar referencias de los elementos del DOM
+        const elementoFrase = document.getElementById('texto-frase');
+        const boton = document.getElementById('btn-cambiar');
+
+        // Variable para evitar repetir la misma frase de forma consecutiva
+        let ultimaFraseInidice = -1;
+
+        // Función para obtener una frase aleatoria sin repetir la anterior
+        function obtenerFraseAleatoria() {
+            let indiceAleatorio;
+            
+            // Si el banco tiene más de una frase, nos aseguramos de no repetir
+            do {
+                indiceAleatorio = Math.floor(Math.random() * frasesNutritivas.length);
+            } while (indiceAleatorio === ultimaFraseInidice);
+
+            ultimaFraseInidice = indiceAleatorio;
+            return frasesNutritivas[indiceAleatorio];
+        }
+
+        // Evento al hacer clic en el botón
+        boton.addEventListener('click', () => {
+            // 1. Añadimos la clase para ocultar la frase vieja suavemente
+            elementoFrase.classList.add('oculto');
+
+            // 2. Esperamos a que la animación de ocultado termine (400ms)
+            setTimeout(() => {
+                // Cambiamos el texto
+                elementoFrase.textContent = obtenerFraseAleatoria();
+                // Mostramos la nueva frase quitando la clase 'oculto'
+                elementoFrase.classList.remove('oculto');
+            }, 400);
+        });
+    </script>
+</body>
+</html>
